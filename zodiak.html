@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Umur & Zodiak</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { text-align: center; color: #333; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #666; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #0056b3; }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none; /* Sembunyi sebelum dihitung */
+            background-color: #e9ecef;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cek Zodiak & Umur</h2>
+    <div class="input-group">
+        <label for="name">Nama:</label>
+        <input type="text" id="name" placeholder="Masukkan nama kamu">
+    </div>
+    <div class="input-group">
+        <label for="dob">Tanggal Lahir:</label>
+        <input type="date" id="dob">
+    </div>
+    <button onclick="calculate()">Hitung Sekarang</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function getZodiac(day, month) {
+        const signs = [
+            { name: "Capricorn", day: 20, month: 1 },
+            { name: "Aquarius", day: 19, month: 2 },
+            { name: "Pisces", day: 20, month: 3 },
+            { name: "Aries", day: 20, month: 4 },
+            { name: "Taurus", day: 21, month: 5 },
+            { name: "Gemini", day: 21, month: 6 },
+            { name: "Cancer", day: 22, month: 7 },
+            { name: "Leo", day: 23, month: 8 },
+            { name: "Virgo", day: 23, month: 9 },
+            { name: "Libra", day: 23, month: 10 },
+            { name: "Scorpio", day: 22, month: 11 },
+            { name: "Sagittarius", day: 22, month: 12 },
+            { name: "Capricorn", day: 31, month: 12 }
+        ];
+
+        for (let i = 0; i < signs.length; i++) {
+            if (month < signs[i].month || (month === signs[i].month && day <= signs[i].day)) {
+                return signs[i].name;
+            }
+        }
+        return "Capricorn"; 
+    }
+
+    function calculate() {
+        const name = document.getElementById('name').value;
+        const dobValue = document.getElementById('dob').value;
+        const resultDiv = document.getElementById('result');
+
+        if (!name || !dobValue) {
+            alert("Harap isi nama dan tanggal lahir!");
+            return;
+        }
+
+        const dob = new Date(dobValue);
+        const today = new Date();
+        
+        // Hitung Umur
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+            age--;
+        }
+
+        // Dapatkan Zodiak
+        const day = dob.getDate();
+        const month = dob.getMonth() + 1; // getMonth dimulai dari 0
+        const zodiac = getZodiac(day, month);
+
+        // Tampilkan Hasil
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+            <strong>Halo, ${name}!</strong><br>
+            Umur kamu saat ini: <b>${age} Tahun</b><br>
+            Zodiak kamu adalah: <b>${zodiac}</b>
+        `;
+    }
+</script>
+
+</body>
+</html>
